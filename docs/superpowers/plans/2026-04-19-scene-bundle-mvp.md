@@ -29,6 +29,8 @@
   - 失败步骤与错误文本
   - 入口场景 `load` 结果
   - 入口场景 `instantiate` 结果
+  - 场景打开期错误计数（error/warning）
+  - 渲染校验结果（最少一帧）
   - warning 列表
 - [ ] CI/本地统一命令（示例）：
   - `godot --headless --path tests/harness --script run_export_import_smoke.gd`
@@ -148,10 +150,10 @@
 
 ---
 
-### Phase 6: 运行性校验、报告与 Harness 全链路
+### Phase 6: 严格运行性校验、报告与 Harness 全链路
 
 **目标**
-- 完成导入后 `load + instantiate` smoke 校验；形成可追溯报告与回归机制。
+- 完成导入后“无报错打开 + instantiate + 最少一帧渲染”的严格校验；形成可追溯报告与回归机制。
 
 **关键产物**
 - `core/report/report_builder.gd`
@@ -162,13 +164,44 @@
 **测试用例（先写）**
 - [ ] `test_entry_scene_load_smoke`
 - [ ] `test_entry_scene_instantiate_smoke`
+- [ ] `test_entry_scene_open_without_errors`
+- [ ] `test_entry_scene_render_one_frame_without_errors`
 - [ ] `test_report_contains_warnings_conflicts_and_status`
 - [ ] `test_harness_outputs_machine_readable_report`
 
 **稳定门禁**
 - [ ] Harness 在本地可重复运行 3 次结果一致
 - [ ] 回归样本集全部通过
+- [ ] 验收样本在目标项目中可无报错打开并正常显示
 - [ ] 每个已知缺陷都有对应回归测试
+
+---
+
+### Phase 7: Editor GUI 工作流（右键导出 + 顶部导入）
+
+**目标**
+- 在 Godot 编辑器中提供完整 GUI 交互：
+  - FileSystem 选中场景 -> 右键 `Export Scene Bundle...`
+  - 顶部工具栏 `Import Scene Bundle` 按钮
+
+**关键产物**
+- `addons/scene_bundle/plugin.cfg`
+- `addons/scene_bundle/plugin.gd`
+- `addons/scene_bundle/editor/editor_logic.gd`
+- `addons/scene_bundle/core/bundle/export_service.gd`
+- `addons/scene_bundle/core/importer/import_service.gd`
+
+**测试用例（先写）**
+- [ ] `test_choose_scene_for_export_accepts_single_tscn`
+- [ ] `test_choose_scene_for_export_rejects_multi_select`
+- [ ] `test_choose_scene_for_export_rejects_non_scene`
+- [ ] `test_suggest_bundle_filename`
+
+**稳定门禁**
+- [ ] 右键导出流程可完整执行：选择路径 -> 确认 -> 输出 zip
+- [ ] 顶部导入流程可完整执行：选 zip -> 确认 -> 资源落盘
+- [ ] 导入后可刷新 FileSystem 显示导入资源
+- [ ] UI 失败反馈包含可读错误信息
 
 ---
 
