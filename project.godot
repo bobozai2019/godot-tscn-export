@@ -1,0 +1,11 @@
+; Engine configuration file.
+; Generated for scene bundle plugin development tests.
+
+config_version=5
+
+[application]
+config/name="godot-tscn-export"
+run/main_scene=""
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/scene_bundle/plugin.cfg")
